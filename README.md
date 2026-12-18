@@ -7,7 +7,7 @@
 
 An unofficial VR mod for [Wobbledogs](https://store.steampowered.com/app/1424330/Wobbledogs/) (Steam). You play as a giant
 "dog god": walk around the pens, pick dogs up with your hand, throw them, pet them, and use the game's menus with a laser
-pointer.
+pointer. (Yea, ai generated)
 
 🇵🇱 [Instrukcja po polsku](README.pl.md)
 

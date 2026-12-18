@@ -1,0 +1,16 @@
+# build output
+bin/
+obj/
+# local machine settings (game path)
+local.props
+# game decompilation / downloaded deps / python venv: never publish
+decomp/
+.venv/
+deps/*.zip
+deps/dotnet-install.sh
+# release packaging and local test tooling
+dist/
+tools/
+wvr-launch.sh
+*.log
+release/

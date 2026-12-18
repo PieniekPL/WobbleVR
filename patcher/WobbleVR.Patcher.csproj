@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <AssemblyName>WobbleVR.Patcher</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <!-- Path to the game: put <GameDir> in ../local.props (not committed) or pass -p:GameDir=... -->
+  <Import Project="../local.props" Condition="Exists('../local.props')" />
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Wobbledogs/Wobbledogs_Windows_64</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)/BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/core/Mono.Cecil.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="Deploy" AfterTargets="Build">
+    <Copy SourceFiles="$(OutputPath)WobbleVR.Patcher.dll" DestinationFolder="$(GameDir)/BepInEx/patchers/WobbleVR" />
+    <Copy SourceFiles="../deps/openvr_api.dll" DestinationFolder="$(GameDir)/BepInEx/patchers/WobbleVR" />
+  </Target>
+</Project>

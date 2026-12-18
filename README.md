@@ -1,5 +1,6 @@
 <p align="center">
   <a href="https://buymeacoffee.com/pieniek"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20this%20mod-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+  <br><b>Like the mod? Support it at <a href="https://buymeacoffee.com/pieniek">buymeacoffee.com/pieniek</a> ☕</b>
 </p>
 
 # WobbleVR: Wobbledogs in VR
@@ -20,6 +21,26 @@ pointer.
 > **Status:** tested on **Linux** (CachyOS, Steam + Proton, Meta Quest 3 through WiVRn). **Windows has not been tested
 > yet**, but it uses the standard SteamVR/OpenVR path and is expected to work. Reports are welcome in
 > [Issues](../../issues).
+
+---
+
+## Quick install (5 minutes)
+
+1. **Download** [`WobbleVR-v0.1.0.zip`](../../releases/latest) from Releases.
+2. **Open the game folder:** in Steam right-click **Wobbledogs** → **Manage** → **Browse local files**.
+3. **Extract everything** from the zip into that folder (next to `WobbleDogs.exe`). Say *yes* if asked to merge folders.
+4. **Set launch options:** right-click Wobbledogs → **Properties** → **General** → **Launch options**, paste the line for your setup:
+
+   | Your setup | Paste this |
+   |---|---|
+   | **Windows** (SteamVR, Quest Link, Air Link, Virtual Desktop) | `-vrmode OpenVR` |
+   | **Linux + WiVRn** (Quest / Pico) | `WINEDLLOVERRIDES="winhttp=n,b" PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command% -vrmode OpenVR` |
+   | **Linux + SteamVR / ALVR** | `WINEDLLOVERRIDES="winhttp=n,b" %command% -vrmode OpenVR` |
+
+5. **Put on the headset and start VR first** (SteamVR on Windows, WiVRn or SteamVR on Linux), **then press Play** in Steam.
+
+That's it. If something doesn't work, see the detailed steps for [Windows](#windows) or [Linux](#linux-any-distribution) and
+[Troubleshooting](#troubleshooting) below.
 
 ---
 
